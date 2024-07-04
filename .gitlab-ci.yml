@@ -1,0 +1,65 @@
+build:
+  image: debian:stable
+  tags:
+    - amd64-runner
+  timeout: 4h
+  variables:
+    MANIFEST_URL: "https://github.com/96boards/oe-rpb-manifest.git"
+    IMAGES: 'rpb-console-image rpb-console-image-test initramfs-tiny-image initramfs-test-image initramfs-test-full-image'
+    #IMAGES_rpb: 'rpb-desktop-image rpb-desktop-image-test'
+    #IMAGES_rpb_wayland: 'rpb-weston-image rpb-weston-image-test'
+    DISTRO: rpb rpb-wayland
+    MACHINES: qcom-armv8a qcom-armv7a
+    GIT_BRANCH: qcom/scarthgap
+    BUILD_CONTAINER: debian-bookworm
+  script:
+    - apt update
+    - apt install -y python3-pip python3-virtualenv
+    - virtualenv --python=$(which python3) venv
+    - source venv/bin/activate
+    - pip install tuxsuite
+    - tuxsuite --version
+    - |
+      cat > plan.yaml << EOF
+      name: Snapshot build for QcomLT / ${GIT_BRANCH}
+      description: Build snapshots for QcomLT images
+      version: 1
+
+      common: &commondata
+        container: ${BUILD_CONTAINER}
+        envsetup: setup-environment
+        sources:
+          repo:
+            url: ${MANIFEST_URL}
+            branch: ${GIT_BRANCH}
+            manifest: default.xml
+        local_conf:
+          - INHERIT += 'buildstats buildstats-summary'
+          - CONNECTIVITY_CHECK_URIS = "https://www.google.com/"
+
+      rpb: &rpb
+        distro: rpb
+        target: ${IMAGES} ${IMAGES_rpb}
+
+      rpb-wayland: &rpb-wayland
+        distro: rpb
+        target: ${IMAGES} ${IMAGES_rpb_wayland}
+
+      jobs:
+      EOF
+
+      for distro in ${DISTRO}; do
+      cat << EOF >> plan.yaml
+        - name: ${distro}
+          bakes:
+      EOF
+      for machine in $MACHINES; do
+      cat << EOF >> plan.yaml
+            - { <<: [*commondata, *${distro}], machine: ${machine}, name: ${machine}-${distro} }
+      EOF
+      done
+      done
+
+    - cat plan.yaml
+    - tuxsuite plan --json-out status.json plan.yaml
+    - cat status.json
