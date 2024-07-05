@@ -146,6 +146,6 @@ upload:
         cd out
         for machine in *
         do
-          python3 ../linaro-cp.py --link-latest $machine ./${LINARO_PUBLISH}/${machine}/${LINARO_PUBLISH_SUFFIX}/${manifest_branch#qcom/}
+          python3 ../linaro-cp.py --link-latest $machine ./${LINARO_PUBLISH}/${machine}/${LINARO_PUBLISH_SUFFIX}/${manifest_branch#qcom/}/${CI_PIPELINE_ID}
         done
       fi
