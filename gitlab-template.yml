@@ -44,6 +44,11 @@ build:
         local_conf:
           - INHERIT += 'buildstats buildstats-summary'
           - CONNECTIVITY_CHECK_URIS = "https://www.google.com/"
+          - IMAGE_NAME:append = "-${CI_PIPELINE_ID}"
+          - KERNEL_IMAGE_NAME:append = "-${CI_PIPELINE_ID}"
+          - MODULE_TARBALL_NAME:append = "-${CI_PIPELINE_ID}"
+          - DT_IMAGE_BASE_NAME:append = "-${CI_PIPELINE_ID}"
+          - BOOT_IMAGE_BASE_NAME:append = "-${CI_PIPELINE_ID}"
 
       rpb: &rpb
         distro: rpb
