@@ -5,4 +5,4 @@ include:
 
 build:
   variables:
-    GIT_BRANCH: qcom/scarthgap
+    GIT_BRANCH: qcom/master
