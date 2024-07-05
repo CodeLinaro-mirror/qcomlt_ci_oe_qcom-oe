@@ -1,0 +1,12 @@
+trigger-builds:
+  variables:
+    BRANCHES: master next scarthgap kirkstone
+  script:
+    # can't trigger in the same project, use API instead
+    - |
+      apt update
+      apt -y install curl
+      for branch in ${BRANCHES}
+      do
+          curl --request POST --form "token=${CI_JOB_TOKEN}" --form ref=${branch} "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/trigger/pipeline"
+      done
