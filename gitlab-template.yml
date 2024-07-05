@@ -16,7 +16,6 @@ build:
     IMAGES_rpb_wayland: 'rpb-weston-image rpb-weston-image-test'
     DISTRO: rpb rpb-wayland
     MACHINES: qcom-armv8a qcom-armv7a
-    GIT_BRANCH: qcom/scarthgap
     BUILD_CONTAINER: debian-bookworm
   artifacts:
     paths:
