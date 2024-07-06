@@ -1,6 +1,6 @@
 trigger-builds:
   variables:
-    BRANCHES: master next scarthgap kirkstone
+    BRANCHES: master kirkstone # scarthgap
   script:
     # can't trigger in the same project, use API instead
     - |
