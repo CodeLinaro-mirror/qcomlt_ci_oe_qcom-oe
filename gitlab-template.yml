@@ -17,7 +17,6 @@ build:
     DISTRO: rpb rpb-wayland
     MACHINES: qcom-armv8a qcom-armv7a
     BUILD_CONTAINER: debian-bookworm
-    KUBERNETES_EPHEMERAL_STORAGE_REQUEST: 40G
   artifacts:
     paths:
       - status.json
@@ -87,6 +86,7 @@ upload:
   variables:
     LINARO_PUBLISH: member-builds/qcomlt/boards
     LINARO_PUBLISH_SUFFIX: openembedded
+    KUBERNETES_EPHEMERAL_STORAGE_REQUEST: 40G
   script:
     - apt update
     - apt install -y jq pigz android-sdk-libsparse-utils wget python3 python3-requests
