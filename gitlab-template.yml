@@ -17,6 +17,7 @@ build:
     DISTRO: rpb rpb-wayland
     MACHINES: qcom-armv8a qcom-armv7a
     BUILD_CONTAINER: debian-bookworm
+    KUBERNETES_EPHEMERAL_STORAGE_REQUEST: 40G
   artifacts:
     paths:
       - status.json
@@ -144,6 +145,7 @@ upload:
       EOF
 
         cd ..
+        rm -rf $build
       done
 
       if [ -n "${LINARO_PUBLISH}" ]
@@ -154,3 +156,4 @@ upload:
           python3 ../linaro-cp.py --link-latest $machine ./${LINARO_PUBLISH}/${machine}/${LINARO_PUBLISH_SUFFIX}/${manifest_branch#qcom/}/${CI_PIPELINE_ID}
         done
       fi
+      rm -rf out
