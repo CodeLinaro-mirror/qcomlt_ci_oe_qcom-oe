@@ -95,7 +95,7 @@ upload:
       rm -rf out
       mkdir out
 
-      wget -O linaro-cp.py https://git.linaro.org/ci/publishing-api.git/plain/linaro-cp.py
+      wget -O linaro-cp.py https://releases.linaro.org/ci/publishing-api/linaro-cp.py
 
       for build in `jq -r '.builds | .[].uid' status.json`
       do
